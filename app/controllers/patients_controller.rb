@@ -1,5 +1,6 @@
 class PatientsController < ApplicationController
   before_action :authenticate_user!
+  before_action :require_admin!, only: :destroy
   before_action { sidemenu_active(:patients) }
 
   def index
@@ -40,6 +41,19 @@ class PatientsController < ApplicationController
     log_access(:patient_updated, patient: @patient) if @result
 
     respond_to(&:turbo_stream)
+  end
+
+  # Erasure on the patient's request (RGPD art. 17): the patient, their
+  # consultations and notes. Access-log rows keep the patient's id but no data.
+  def destroy
+    patient = Patient.find(params[:id])
+
+    Patient.transaction do
+      patient.destroy!
+      log_access(:patient_deleted, patient:)
+    end
+
+    redirect_to patients_path, notice: "Patient deleted", status: :see_other
   end
 
   def cancel_edit
