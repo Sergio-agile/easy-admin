@@ -64,6 +64,14 @@ RSpec.describe "Admin access log", type: :request do
       expect(response.body).not_to include("Patient viewed</td>")
     end
 
+    it "shows the year in the When column" do
+      log(:patient_viewed, patient: ana, at: Time.zone.local(2025, 3, 7, 9, 30))
+
+      get admin_access_logs_path
+
+      expect(response.body).to include("<td>07 Mar 2025 09:30</td>")
+    end
+
     it "shows nothing for an invalid date instead of failing" do
       log(:patient_viewed, patient: ana)
 

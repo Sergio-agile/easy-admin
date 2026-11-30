@@ -52,7 +52,7 @@
       <tbody>
         <% @access_logs.each do |log| %>
           <tr>
-            <td><%= l log.created_at, format: :short %></td>
+            <td><%= l log.created_at, format: :with_year %></td>
             <td><%= log.user&.email || "—" %></td>
             <td><%= log.action.humanize %></td>
             <td>
