@@ -1,0 +1,48 @@
+<% content_for :title, "Datos del paciente" %>
+<% content_for :styles do %>
+  <style>
+    /* The header bleeds to the edges on the first page; later pages need margins. */
+    @page { margin: 1.5cm 0; }
+    @page :first { margin-top: 0; }
+    .export-patient { margin: 0 auto 2rem; border-collapse: collapse; }
+    .export-patient th, .export-patient td { padding: .35rem .75rem; text-align: left; border-bottom: 1px solid #dee2e6; }
+    .export-patient th { font-weight: 600; }
+    .export-consultations { margin: 0 3rem 3rem; line-height: 1.5; }
+    .export-consultations h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; padding-bottom: .25rem; border-bottom: 2px solid #6797dc; break-after: avoid; }
+    .export-consultations h3 { font-size: 1rem; margin: 1rem 0 .25rem; break-after: avoid; }
+    .export-consultations img { max-width: 100%; height: auto; }
+  </style>
+<% end %>
+
+<div class="report-header">
+  <h1>Datos del paciente</h1>
+  <p>Ariadne Spiegel Schmidt</p>
+  <%= image_tag @export.logo_data_uri, size: "200x150", alt: "" %>
+</div>
+
+<div class="report-details">
+  <p>Fecha de la exportación: <%= @export.exported_at.strftime("%d-%m-%Y") %></p>
+</div>
+
+<table class="export-patient">
+  <tr><th>Nombre</th><td><%= @export.patient.first_name %></td></tr>
+  <tr><th>Apellidos</th><td><%= @export.patient.last_name %></td></tr>
+  <tr><th>Fecha de nacimiento</th><td><%= @export.patient.birth_date %></td></tr>
+  <tr><th>Teléfono</th><td><%= @export.patient.phone %></td></tr>
+  <tr><th>Dirección</th><td><%= @export.patient.address %></td></tr>
+  <tr><th>Fecha de alta</th><td><%= @export.patient.created_at.strftime("%d-%m-%Y") %></td></tr>
+</table>
+
+<div class="export-consultations">
+  <% if @export.consultations.empty? %>
+    <p>No hay consultas registradas.</p>
+  <% end %>
+  <% @export.consultations.each do |consultation| %>
+    <h2>Consulta del <%= consultation.date.strftime("%d-%m-%Y") %></h2>
+    <% Consultation::NOTES.each do |note| %>
+      <% next if consultation.public_send(note).blank? %>
+      <h3><%= t("patient_export.notes.#{note}") %></h3>
+      <%= consultation.public_send(note) %>
+    <% end %>
+  <% end %>
+</div>

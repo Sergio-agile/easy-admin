@@ -1,4 +1,5 @@
-# Downloads everything stored about a patient as JSON (see PatientExport).
+# Downloads everything stored about a patient, as a PDF to hand over or as
+# JSON for portability (see PatientExport).
 class Patients::ExportsController < ApplicationController
   before_action :authenticate_user!
 
@@ -7,6 +8,9 @@ class Patients::ExportsController < ApplicationController
     export = PatientExport.new(patient)
     log_access(:patient_exported, patient:)
 
-    send_data export.to_json, filename: export.filename, type: :json, disposition: :attachment
+    respond_to do |format|
+      format.pdf { send_data export.to_pdf, filename: export.filename(:pdf), type: :pdf, disposition: :attachment }
+      format.json { send_data export.to_json, filename: export.filename(:json), type: :json, disposition: :attachment }
+    end
   end
 end

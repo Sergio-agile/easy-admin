@@ -32,7 +32,11 @@ en:
   consultation_report:
     filename: "informe-%{patient}-%{date}.pdf"
   patient_export:
-    filename: "datos-%{patient}-%{date}.json"
+    filename: "datos-%{patient}-%{date}.%{extension}"
+    notes:
+      notes_before: "Notas antes de la sesión"
+      notes_after: "Notas después de la sesión"
+      notes_to_send: "Notas enviadas al paciente"
   time:
     formats:
       with_year: "%d %b %Y %H:%M"
