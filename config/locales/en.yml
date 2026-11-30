@@ -31,3 +31,6 @@ en:
   hello: "Hello world"
   consultation_report:
     filename: "informe-%{patient}-%{date}.pdf"
+  time:
+    formats:
+      with_year: "%d %b %Y %H:%M"
