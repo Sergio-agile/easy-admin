@@ -29,7 +29,7 @@
 class AccessLog < ApplicationRecord
   ACTIONS = %w[
     login login_failed logout
-    patient_viewed patient_created patient_updated history_viewed
+    patient_viewed patient_created patient_updated patient_exported patient_deleted history_viewed
     consultation_viewed consultation_created consultation_updated report_downloaded
     access_log_viewed
   ].freeze

@@ -22,6 +22,7 @@ Rails.application.routes.draw do
     resources :consultations
     scope module: :patients do
       resource :history, only: :show
+      resource :export, only: :show
       resources :history_entries, only: %i[show edit update]
       resource :today_consultation, only: %i[show update]
     end

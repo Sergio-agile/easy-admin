@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Informe de la consulta</title>
+    <title><%= content_for(:title) || "Informe de la consulta" %></title>
     <%# Inline: the PDF renderer loads nothing over the network %>
     <style>
       @page { size: A4; margin: 0; }
@@ -20,6 +20,7 @@
       .report-notes { margin: 0 3rem 3rem; line-height: 1.5; }
       .report-notes img { max-width: 100%; height: auto; }
     </style>
+    <%= yield :styles %>
   </head>
   <body>
     <%= yield %>
