@@ -7,11 +7,11 @@ class SessionsController < ApplicationController
     if user = User.authenticate_by(email: params[:user][:email], password: params[:user][:password])
       login user
       log_access(:login, user:)
-      redirect_to home_path, notice: "You have signed succesfully"
+      redirect_to home_path, notice: "Signed in successfully"
     else
       log_access(:login_failed, user: nil)
       @user = User.new
-      flash[:alert] = "Invalid email / password"
+      flash.now[:alert] = "Invalid email / password"
       render :new, status: :unprocessable_content
     end
   end

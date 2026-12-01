@@ -1,0 +1,15 @@
+<%# Notices hide themselves; alerts (errors) stay until closed. data-turbo-temporary
+    keeps them out of Turbo's cache so they don't come back with the Back button. %>
+<% messages = { notice: notice, alert: alert }.compact_blank %>
+<% if messages.any? %>
+  <div class="flash-container position-fixed end-0 p-3" data-turbo-temporary>
+    <% messages.each do |type, message| %>
+      <div class="alert <%= type == :notice ? "alert-success" : "alert-danger" %> alert-dismissible shadow mb-2"
+           role="<%= type == :notice ? "status" : "alert" %>"
+           data-controller="flash" data-flash-autohide-value="<%= type == :notice %>">
+        <%= message %>
+        <button type="button" class="btn-close" aria-label="Close" data-action="flash#close"></button>
+      </div>
+    <% end %>
+  </div>
+<% end %>

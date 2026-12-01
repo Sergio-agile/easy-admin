@@ -211,7 +211,7 @@ RSpec.describe "Patients", type: :request do
       it "asks for confirmation from the patient page" do
         get patient_path(patient)
 
-        expect(response.body).to include("Delete patient", "data-turbo-confirm")
+        expect(response.body).to include("Delete patient", "data-turbo-confirm", 'data-confirm-button="Delete patient"')
       end
 
       it "returns 404 for an unknown patient" do

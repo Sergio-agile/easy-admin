@@ -21,7 +21,7 @@ class PasswordResetsController < ApplicationController
 
   def update
     if @user.update(password_params)
-      redirect_to home_path, notice: "Your password have been reset succesfully"
+      redirect_to home_path, notice: "Your password has been reset successfully"
     else
       render :edit, status: :unprocessable_content
     end
