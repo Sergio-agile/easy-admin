@@ -5,6 +5,8 @@ class ApplicationController < ActionController::Base
 
   before_action :expire_idle_session
 
+  rescue_from ActiveRecord::RecordNotFound, with: :record_not_found
+
   def sidemenu_active(key)
     @sidemenu_active = key
   end
@@ -49,6 +51,17 @@ class ApplicationController < ActionController::Base
       redirect_to root_path, alert: "Your session has expired, please log in again"
     else
       session[:last_seen_at] = Time.current.to_i
+    end
+  end
+
+  # A page for a patient or consultation that is gone (typically Back after
+  # deleting it): send the user to the patient list instead of a bare 404.
+  # Downloads, Turbo Streams and Turbo Frames still get a 404.
+  def record_not_found
+    if request.format.html? && !turbo_frame_request?
+      redirect_to patients_path, alert: "That patient or consultation no longer exists", status: :see_other
+    else
+      head :not_found
     end
   end
 
