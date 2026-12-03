@@ -43,7 +43,10 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0", ">= 2.0.3"
+# image_processing 2 no longer depends on it; Active Storage resizes with libvips
+# (installed in the Docker images), e.g. images pasted into consultation notes.
+gem "ruby-vips", "~> 2.3"
 
 gem "sassc-rails"
 gem "bootstrap"
