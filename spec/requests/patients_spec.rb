@@ -94,10 +94,12 @@ RSpec.describe "Patients", type: :request do
       end
     end
 
-    it "returns 404 for an unknown patient" do
+    it "sends you to the patient list with a message when the patient no longer exists (e.g. Back after deleting)" do
       get patient_path(id: 0)
 
-      expect(response).to have_http_status(:not_found)
+      expect(response).to redirect_to(patients_path)
+      follow_redirect!
+      expect(response.body).to include("That patient or consultation no longer exists")
     end
   end
 
@@ -211,13 +213,14 @@ RSpec.describe "Patients", type: :request do
       it "asks for confirmation from the patient page" do
         get patient_path(patient)
 
-        expect(response.body).to include("Delete patient", "data-turbo-confirm")
+        expect(response.body).to include("Delete patient", "data-turbo-confirm", 'data-confirm-button="Delete patient"')
       end
 
-      it "returns 404 for an unknown patient" do
+      it "sends you to the patient list when the patient was already deleted" do
         delete patient_path(id: 0)
 
-        expect(response).to have_http_status(:not_found)
+        expect(response).to redirect_to(patients_path)
+        expect(response).to have_http_status(:see_other)
       end
     end
   end

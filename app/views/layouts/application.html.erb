@@ -11,8 +11,8 @@
   </head>
 
   <body>
-    <div><%= notice %></div>
-    <div><%= alert %></div>
+    <%= render "shared/flash" %>
+    <%= render "shared/confirm_dialog" %>
     <nav class="navbar">
       <div class="container-fluid justify-content-between">
         <%= link_to home_path do %>

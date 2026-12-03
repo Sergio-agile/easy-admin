@@ -37,6 +37,14 @@ RSpec.describe "Sessions", type: :request do
       expect(response).to redirect_to(root_path)
     end
 
+    it "shows the failed login message once, not again on the next page" do
+      sign_in user, password: "wrong-password"
+      expect(response.body).to include("Invalid email / password")
+
+      get root_path
+      expect(response.body).not_to include("Invalid email / password")
+    end
+
     it "rejects an unknown email" do
       post session_path, params: { user: { email: "nobody@example.com", password: "secret-password" } }
 

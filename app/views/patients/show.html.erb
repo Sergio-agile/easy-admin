@@ -15,7 +15,8 @@
           <%= link_to "Export JSON", patient_export_path(@patient, format: :json), class: 'btn btn-outline-secondary px-4 rounded-pill' %>
           <% if current_user.admin? %>
             <%= button_to "Delete patient", patient_path(@patient), method: :delete, class: 'btn btn-outline-danger px-4 rounded-pill',
-                  form: { data: { turbo_confirm: "Delete #{@patient.first_name} #{@patient.last_name} and all their consultations? This cannot be undone." } } %>
+                  form: { data: { turbo_confirm: "Delete #{@patient.first_name} #{@patient.last_name} and all their consultations? This cannot be undone.",
+                                  confirm_button: "Delete patient" } } %>
           <% end %>
           <%= link_to "Edit", edit_patient_path(@patient), class: 'btn btn-success px-4 rounded-pill', data: { turbo_stream: true } %>
         </div>

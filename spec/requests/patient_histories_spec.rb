@@ -87,6 +87,12 @@ RSpec.describe "Patient history", type: :request do
 
       get edit_patient_history_entry_path(other, consultation)
 
+      expect(response).to redirect_to(patients_path)
+    end
+
+    it "answers 404 to a Turbo Frame asking for a consultation that no longer exists" do
+      get edit_patient_history_entry_path(patient, id: 0), headers: { "Turbo-Frame" => "consultation_0" }
+
       expect(response).to have_http_status(:not_found)
     end
   end

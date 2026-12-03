@@ -1,0 +1,12 @@
+<%# Shown instead of the browser's confirm() for data-turbo-confirm (confirm_dialog_controller.js). %>
+<dialog id="confirm-dialog" class="confirm-dialog border-0 rounded-3 shadow p-0" aria-labelledby="confirm-dialog-title"
+        data-controller="confirm-dialog" data-action="click->confirm-dialog#backdropClick">
+  <form method="dialog" class="p-4">
+    <h5 id="confirm-dialog-title" class="mb-3">Are you sure?</h5>
+    <p class="mb-4" data-confirm-dialog-message data-confirm-dialog-target="message"></p>
+    <div class="d-flex justify-content-end gap-2">
+      <button value="cancel" class="btn btn-light px-4 rounded-pill" autofocus>Cancel</button>
+      <button value="confirm" class="btn btn-danger px-4 rounded-pill" data-confirm-dialog-target="confirm">Confirm</button>
+    </div>
+  </form>
+</dialog>
